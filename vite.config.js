@@ -27,5 +27,5 @@ export default defineConfig({
     },
   },
 
-  base: "/Awake-caffee-roastars/",
+  base: "/Awake-Coffee-Roasters/",
 });
