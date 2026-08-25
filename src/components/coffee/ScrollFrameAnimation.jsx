@@ -67,16 +67,21 @@ export default function ScrollFrameAnimation({
   const getFrameUrl = useCallback(
     (index) => {
       const padded = String(index).padStart(framePadding, "0");
-      return `${framePath}${padded}.${frameExtension}`;
+
+      return `${import.meta.env.BASE_URL}${framePath}${padded}.${frameExtension}`;
     },
-    [framePath, framePadding, frameExtension]
+    [framePath, framePadding, frameExtension],
   );
 
   // Find nearest loaded frame if current frame is still loading
   const findNearestLoadedFrame = useCallback(
     (index) => {
       const cache = framesCacheRef.current;
-      if (cache[index] && cache[index].complete && cache[index].naturalWidth > 0) {
+      if (
+        cache[index] &&
+        cache[index].complete &&
+        cache[index].naturalWidth > 0
+      ) {
         return cache[index];
       }
 
@@ -94,7 +99,7 @@ export default function ScrollFrameAnimation({
       }
       return nearest;
     },
-    [frameCount]
+    [frameCount],
   );
 
   // Draw frame to canvas
@@ -106,7 +111,10 @@ export default function ScrollFrameAnimation({
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      const boundedIndex = Math.max(1, Math.min(frameCount, Math.round(frameIndex)));
+      const boundedIndex = Math.max(
+        1,
+        Math.min(frameCount, Math.round(frameIndex)),
+      );
       const img = findNearestLoadedFrame(boundedIndex);
 
       if (img && img.complete && img.naturalWidth > 0) {
@@ -114,7 +122,7 @@ export default function ScrollFrameAnimation({
         lastDrawnFrameRef.current = boundedIndex;
       }
     },
-    [frameCount, findNearestLoadedFrame]
+    [frameCount, findNearestLoadedFrame],
   );
 
   // Update canvas backing resolution based on viewport size & DPR
@@ -126,7 +134,7 @@ export default function ScrollFrameAnimation({
     const height = canvas.clientHeight || window.innerHeight;
     if (width === 0 || height === 0) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const targetWidth = Math.round(width * dpr);
     const targetHeight = Math.round(height * dpr);
 
@@ -169,7 +177,8 @@ export default function ScrollFrameAnimation({
     if (!container) return;
 
     const rect = container.getBoundingClientRect();
-    const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+    const windowHeight =
+      window.innerHeight || document.documentElement.clientHeight;
     const totalDistance = rect.height - windowHeight;
 
     if (totalDistance <= 0) return;
@@ -179,7 +188,10 @@ export default function ScrollFrameAnimation({
 
     setScrollProgress(progress);
 
-    const newTarget = Math.min(frameCount, Math.max(1, Math.floor(progress * (frameCount - 1)) + 1));
+    const newTarget = Math.min(
+      frameCount,
+      Math.max(1, Math.floor(progress * (frameCount - 1)) + 1),
+    );
     targetFrameRef.current = newTarget;
 
     if (!isRafRunningRef.current) {
@@ -254,8 +266,12 @@ export default function ScrollFrameAnimation({
 
     // Attach listeners
     window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", updateCanvasDimensions, { passive: true });
-    window.addEventListener("orientationchange", updateCanvasDimensions, { passive: true });
+    window.addEventListener("resize", updateCanvasDimensions, {
+      passive: true,
+    });
+    window.addEventListener("orientationchange", updateCanvasDimensions, {
+      passive: true,
+    });
 
     return () => {
       isMountedRef.current = false;
@@ -263,7 +279,13 @@ export default function ScrollFrameAnimation({
       window.removeEventListener("resize", updateCanvasDimensions);
       window.removeEventListener("orientationchange", updateCanvasDimensions);
     };
-  }, [frameCount, getFrameUrl, updateCanvasDimensions, drawFrame, handleScroll]);
+  }, [
+    frameCount,
+    getFrameUrl,
+    updateCanvasDimensions,
+    drawFrame,
+    handleScroll,
+  ]);
 
   return (
     <div
@@ -276,12 +298,13 @@ export default function ScrollFrameAnimation({
         {/* Canvas Background */}
         <canvas
           ref={canvasRef}
-          className="absolute inset-0 w-full h-full object-cover z-0 filter brightness-[1.25]"
+          className="absolute inset-0 w-full h-full object-cover z-0 "
         />
 
         {/* Ambient Gradient Overlays for High Contrast Text Legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-espresso/85 via-espresso/55 to-espresso/20 pointer-events-none z-[1]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-espresso/30 pointer-events-none z-[1]" />
+        {/* <div className="absolute inset-0 bg-gradient-to-r from-espresso/45 via-espresso/55 to-espresso/20 pointer-events-none z-[1]" /> */}
+        <div className="absolute inset-0 bg-gradient-to-r from-espresso/45 via-espresso/20 to-transparent pointer-events-none z-[1]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-espresso/45 via-transparent to-espresso/30 pointer-events-none z-[1]" />
 
         {/* Hero Foreground Content */}
         {children}
