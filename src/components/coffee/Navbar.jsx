@@ -156,7 +156,7 @@ export default function Navbar() {
             className="font-heading text-xl sm:text-2xl font-bold tracking-[0.18em] text-espresso"
             style={{ letterSpacing: "0.18em" }}
           >
-            Awake Caffee <span className="text-caramel">&</span> Roaster
+            Awake Coffee <span className="text-caramel">&</span> Roasters
           </a>
 
           {/* =================================================
@@ -253,7 +253,7 @@ export default function Navbar() {
 
           <div className="flex-shrink-0 flex items-center justify-between px-7 pt-6 pb-4">
             <span className="font-heading text-lg font-bold tracking-[0.18em] text-espresso">
-              AWAKE <span className="text-caramel">&</span> ROASTER
+              AWAKE COFFEE<span className="text-caramel">&</span> ROASTERS
             </span>
 
             <button

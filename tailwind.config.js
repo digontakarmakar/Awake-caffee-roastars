@@ -11,6 +11,7 @@ module.exports = {
       },
       colors: {
         espresso: "#2B1D17",
+        // coffee: "#5A3825",
         coffee: "#5A3825",
         cream: "#F7F1E8",
         caramel: "#B87941",

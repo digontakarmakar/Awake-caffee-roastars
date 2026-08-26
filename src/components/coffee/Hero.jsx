@@ -48,7 +48,7 @@ export default function Hero() {
               className="font-heading text-cream text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.05] mb-6 opacity-0 translate-y-6"
               style={{ animation: "fadeUp 1s 0.4s forwards" }}
             >
-              Good Coffee.
+              Great Coffee.
               <br />
               <span className="text-caramel italic font-medium">
                 Better Moments.

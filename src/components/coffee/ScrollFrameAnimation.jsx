@@ -36,7 +36,7 @@ function drawImageCover(ctx, img, canvasWidth, canvasHeight) {
  * Sticky scroll-driven canvas frame animation engine.
  */
 export default function ScrollFrameAnimation({
-  frameCount = 280,
+  frameCount = 240,
   framePath = "/frames/ezgif-frame-",
   frameExtension = "jpg",
   framePadding = 3,
