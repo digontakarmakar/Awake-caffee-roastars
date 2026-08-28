@@ -15,12 +15,13 @@ import Brownie_Mocha_Frappe from "./images/Brownie_Mocha_Frappe.png";
 import Brownie_Mocha_Frappe2 from "./images/Brownie Mocha Frappe.png";
 import Matcha_Frappe from "./images/Matcha Frappe.png";
 import Cafe_Frappe from "./images/Cafe Frappe.png";
-import Caramel_Frappe from "./images/Caramel Frappe.png";
-import Salted_Caramel_Frappe from "./images/Salted Caramel Frappe.png";
+import Caramel_Frappe from "./images/Caramel-Frappe.jpg";
+import Salted_Caramel_Frappe from "./images/Salted Caramel Frappe.jpg";
 import Orange_Juice from "./images/Orange Juice.png";
 import Peach_Passion_Mojito from "./images/Peach Passion Mojito.png";
 import Passion_Escobar from "./images/Passion Escobar.png";
 import Berry_Coffee_Tonic from "./images/Berry Coffee Tonic.png";
+import Strawberry_Latte from "./images/strawberry-latte.jpg";
 
 //Pastri items
 
@@ -33,7 +34,7 @@ import Banana_Bread from "./images/Banana Bread.png";
 import Chocolate_Mousse_Cake from "./images/Chocolate Mousse Cake.png";
 
 //Breakfast items
-
+// import threeD from "./BreakfastItems/threeD.glb";
 import Bagel from "./BreakfastItems/Bagel.png";
 import BasilChicken from "./BreakfastItems/BasilChicken.png";
 import ButtermilkChickenBurger from "./BreakfastItems/ButtermilkChickenBurger.png";
@@ -77,6 +78,7 @@ export const menuItems = [
     description: "Rich and intense classic espresso pulled to perfection.",
     // image: `${HOST}/b199daf9b_generated_e456f9bc.png`,
     image: cappuccino,
+    model: `${import.meta.env.BASE_URL}models/object_0.glb`,
     // https://images.deliveryhero.io/image/fd-bd/Products/7696601.jpg?width=330&height=330
   },
   {
@@ -87,6 +89,7 @@ export const menuItems = [
     popular: true,
     description: "Slow-steeped 18 hours for a smooth, low-acidity finish.",
     image: Macchiato,
+    model: `${import.meta.env.BASE_URL}models/mocca.glb`,
   },
   {
     id: 3,
@@ -95,6 +98,7 @@ export const menuItems = [
     price: 357,
     description: "Chilled espresso over ice with fresh cold milk.",
     image: Salted_Caramel_Latte,
+    model: `${import.meta.env.BASE_URL}models/latte.glb`,
   },
 
   {
@@ -104,6 +108,7 @@ export const menuItems = [
     price: 196,
     description: "Smooth espresso blended with silky steamed milk.",
     image: Americano,
+    model: `${import.meta.env.BASE_URL}models/americano.glb`,
   },
 
   {
@@ -123,6 +128,7 @@ export const menuItems = [
     price: 323,
     description: "Classic black tea with fragrant bergamot.",
     image: Hazelnut_Latte,
+    model: `${import.meta.env.BASE_URL}models/latte choco.glb`,
   },
 
   {
@@ -160,6 +166,7 @@ export const menuItems = [
     popular: true,
     description: "Velvety espresso with steamed milk and creamy foam.",
     image: Brownie_Mocha_Frappe,
+    model: `${import.meta.env.BASE_URL}models/cold drinks 1.glb`,
     // image: `${HOST}/f1e9cf30a_generated_ccba78f1.png`,
   },
   // {
@@ -181,6 +188,7 @@ export const menuItems = [
     popular: true,
     description: "Smooth espresso blended with silky steamed milk.",
     image: Brownie_Mocha_Frappe2,
+    model: `${import.meta.env.BASE_URL}models/cold drink 2.glb`,
   },
   {
     id: 13,
@@ -199,6 +207,16 @@ export const menuItems = [
     price: 272,
     description: "Smooth espresso blended with silky steamed milk.",
     image: Cafe_Frappe,
+    model: `${import.meta.env.BASE_URL}models/cold drink 3.glb`,
+  },
+  {
+    id: 44,
+    name: "Strawberry latte",
+    category: "Cold Drinks",
+    price: 282,
+    description: "Smooth espresso blended with silky steamed milk.",
+    image: Strawberry_Latte,
+    model: `${import.meta.env.BASE_URL}models/stobery cold drink.glb`,
   },
 
   {
@@ -210,6 +228,7 @@ export const menuItems = [
 
     description: "Smooth espresso blended with silky steamed milk.",
     image: Caramel_Frappe,
+    model: `${import.meta.env.BASE_URL}models/cold drink 4.glb`,
   },
   {
     id: 16,
@@ -220,6 +239,7 @@ export const menuItems = [
 
     description: "Smooth espresso blended with silky steamed milk.",
     image: Salted_Caramel_Frappe,
+    model: `${import.meta.env.BASE_URL}models/cold drink 6.glb`,
   },
   {
     id: 17,
@@ -251,6 +271,7 @@ export const menuItems = [
 
     description: "Smooth espresso blended with silky steamed milk.",
     image: Passion_Escobar,
+    model: `${import.meta.env.BASE_URL}models/cold drink 5.glb`,
   },
 
   {
@@ -357,22 +378,28 @@ export const menuItems = [
     image: `${HOST}/b93501ebb_generated_009353b8.png`,
   },
 
-
-
-
-
   // Breakfast data
 
-
-
+  // {
+  //   id: 50,
+  //   name: "Chicken Tikka Platter",
+  //   category: "Breakfast",
+  //   price: 463,
+  //   popular: true,
+  //   description:
+  //     "1:1 - Flavorful chicken tikka sandwich served with potato wedges and dipping sauces.",
+  //   image: threeD,
+  // },
   {
     id: 50,
     name: "Chicken Tikka Platter",
     category: "Breakfast",
     price: 463,
     popular: true,
-    description: "1:1 - Flavorful chicken tikka sandwich served with potato wedges and dipping sauces.",
+    description:
+      "1:1 - Flavorful chicken tikka sandwich served with potato wedges and dipping sauces.",
     image: ChickenTikkaPlatter,
+    model: `${import.meta.env.BASE_URL}models/tikka.glb`,
   },
   {
     id: 51,
@@ -380,10 +407,10 @@ export const menuItems = [
     category: "Breakfast",
     price: 378,
     popular: true,
-    description: "1:1 - Chef's signature sandwich made with fermented honey garlic butter, deli meat, and three kinds of cheese.",
+    description:
+      "1:1 - Chef's signature sandwich made with fermented honey garlic butter, deli meat, and three kinds of cheese.",
     image: MonaLisa,
   },
-
 
   {
     id: 31,
@@ -393,6 +420,7 @@ export const menuItems = [
 
     description: "1:1 - flour, yeast, salt & sweetening",
     image: Bagel,
+    model: `${import.meta.env.BASE_URL}models/bagal.glb`,
   },
   {
     id: 32,
@@ -408,15 +436,18 @@ export const menuItems = [
     name: "Buttermilk Chicken Burger and Truffle Wedges",
     category: "Breakfast",
     price: 497,
-    description: "1:1 - A hefty crispy buttermilk chicken burger with Truffle Wedges & tzaziki dipping.",
+    description:
+      "1:1 - A hefty crispy buttermilk chicken burger with Truffle Wedges & tzaziki dipping.",
     image: ButtermilkChickenBurger,
+    model: `${import.meta.env.BASE_URL}models/barger.glb`,
   },
   {
     id: 34,
     name: "Cajun Pasta",
     category: "Breakfast",
     price: 625,
-    description: "1:1 - Cajun-seasoned chicken, creamy parmesan sauce, served with garlic bread.",
+    description:
+      "1:1 - Cajun-seasoned chicken, creamy parmesan sauce, served with garlic bread.",
     image: CajunPasta,
   },
   {
@@ -424,7 +455,8 @@ export const menuItems = [
     name: "Chicken Club Sandwich ",
     category: "Breakfast",
     price: 324,
-    description: "1 pc - Sliced chicken with healthy green veggies stuffed inside bread",
+    description:
+      "1 pc - Sliced chicken with healthy green veggies stuffed inside bread",
     image: ChickenClub,
   },
   {
@@ -432,15 +464,18 @@ export const menuItems = [
     name: "Chicken Tikka Sandwich",
     category: "Breakfast",
     price: 383,
-    description: "1 pc - Brown bread filled with flavorful slow tikka flavored chicken.",
+    description:
+      "1 pc - Brown bread filled with flavorful slow tikka flavored chicken.",
     image: ChickenTikka,
+    model: `${import.meta.env.BASE_URL}models/tikka.glb`,
   },
   {
     id: 37,
     name: "Granola Bowl",
     category: "Breakfast",
     price: 153,
-    description: "1 pc - Prepared with yeast, all purpose flour, warm milk, vegetable oil, unsalted butter & egg.",
+    description:
+      "1 pc - Prepared with yeast, all purpose flour, warm milk, vegetable oil, unsalted butter & egg.",
     image: Croissant,
   },
   {
@@ -448,7 +483,8 @@ export const menuItems = [
     name: "Crunchy Granola",
     category: "Breakfast",
     price: 463,
-    description: "1:1 - Yogurt topped with granola, fruits, nuts, milk, and jam.",
+    description:
+      "1:1 - Yogurt topped with granola, fruits, nuts, milk, and jam.",
     image: CrunchyGranola,
   },
   {
@@ -456,7 +492,8 @@ export const menuItems = [
     name: "English Breakfast Platter",
     category: "Breakfast",
     price: 493,
-    description: "1:1 - Hearty platter with scrambled eggs, toast, sausage, beans, corn & jam.",
+    description:
+      "1:1 - Hearty platter with scrambled eggs, toast, sausage, beans, corn & jam.",
     image: EnglishBreakefast,
   },
   {
@@ -464,7 +501,8 @@ export const menuItems = [
     name: "Gun Powder Cauliflower",
     category: "Breakfast",
     price: 302,
-    description: "Crisp cauliflower tossed in bold gunpowder spice – smoky, spicy, and full of flavour..",
+    description:
+      "Crisp cauliflower tossed in bold gunpowder spice – smoky, spicy, and full of flavour..",
     image: GunPowder,
   },
   {
@@ -472,7 +510,8 @@ export const menuItems = [
     name: "Honey Sriracha Chicken Tenders Intero (Large)",
     category: "Breakfast",
     price: 625,
-    description: "1:1 - Crispy chicken tenders glazed in a sweet and spicy sriracha sauce.",
+    description:
+      "1:1 - Crispy chicken tenders glazed in a sweet and spicy sriracha sauce.",
     image: HoneySriracha,
   },
   {
@@ -480,7 +519,8 @@ export const menuItems = [
     name: "Jalapeno Cheese Poppers",
     category: "Breakfast",
     price: 293,
-    description: "Golden poppers packed with gooey cheese and a jalapeño kick – bold and addictive.",
+    description:
+      "Golden poppers packed with gooey cheese and a jalapeño kick – bold and addictive.",
     image: JalapenoCheese,
   },
   {
@@ -488,7 +528,8 @@ export const menuItems = [
     name: "Kangkong Beef Rice Bowl",
     category: "Breakfast",
     price: 387,
-    description: "1:1 - Tender beef stir-fried with fresh kangkong, served over steamed rice with Thai vegetables and a sunny-side egg – a wholesome, flavourful meal.",
+    description:
+      "1:1 - Tender beef stir-fried with fresh kangkong, served over steamed rice with Thai vegetables and a sunny-side egg – a wholesome, flavourful meal.",
     image: kangkongBeef,
   },
   {
@@ -496,7 +537,8 @@ export const menuItems = [
     name: "Masala Fries",
     category: "Breakfast",
     price: 217,
-    description: "Hot, crispy fries coated in spiced masala - a punch of flavour in every bite.",
+    description:
+      "Hot, crispy fries coated in spiced masala - a punch of flavour in every bite.",
     image: MasalaFries,
   },
   {
@@ -512,7 +554,8 @@ export const menuItems = [
     name: "Spanish Omelette Breakfast",
     category: "Breakfast",
     price: 463,
-    description: "1:1 -Hearty Spanish omelette served with a buttery croissant, baked beans, and classic sides of butter and jam.",
+    description:
+      "1:1 -Hearty Spanish omelette served with a buttery croissant, baked beans, and classic sides of butter and jam.",
     image: SpanishOmelette,
   },
   {
@@ -520,7 +563,8 @@ export const menuItems = [
     name: "Stuffed Meatball Spaghetti",
     category: "Breakfast",
     price: 744,
-    description: "1:1 -  House special stuffed meatball and herbed butter garlic toast.",
+    description:
+      "1:1 -  House special stuffed meatball and herbed butter garlic toast.",
     image: StuffedMeatball,
   },
   {
@@ -528,7 +572,8 @@ export const menuItems = [
     name: "Teriyaki Chicken Salad Bowl",
     category: "Breakfast",
     price: 387,
-    description: "A healthy salad with teriyaki chicken and sesame dressing combined with pasta, fruit salad, mushroom, beans, corn, and more.",
+    description:
+      "A healthy salad with teriyaki chicken and sesame dressing combined with pasta, fruit salad, mushroom, beans, corn, and more.",
 
     image: TeriyakiChicken,
   },
@@ -537,10 +582,10 @@ export const menuItems = [
     name: "Tuna Melt Panini Sandwich",
     category: "Breakfast",
     price: 383,
-    description: "1 pc - Mayonnaise, balsamic vinegar, pickle & onion in these tasty, crispy tuna melt sandwiches made in a panini press.",
+    description:
+      "1 pc - Mayonnaise, balsamic vinegar, pickle & onion in these tasty, crispy tuna melt sandwiches made in a panini press.",
     image: TunaMelt,
   },
-
 ];
 //review images
 import Nehrir from "./review images/Nehrir.png";

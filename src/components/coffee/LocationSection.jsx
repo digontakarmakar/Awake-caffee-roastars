@@ -9,7 +9,11 @@ export default function LocationSection() {
   const ref = useRevealOnce();
 
   return (
-    <section id="location" ref={ref} className="reveal py-20 sm:py-28 bg-beige/40">
+    <section
+      id="location"
+      ref={ref}
+      className="reveal py-20 sm:py-28 bg-beige/40"
+    >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <p className="text-caramel text-xs font-semibold tracking-[0.3em] uppercase mb-3">
@@ -44,7 +48,7 @@ export default function LocationSection() {
               className="inline-flex items-center gap-2 rounded-full bg-espresso text-cream px-6 py-3.5 text-sm font-semibold shadow-xl transition-all duration-300 hover:bg-caramel hover:-translate-y-0.5 min-h-[44px] hover:shadow-2xl"
             >
               <Navigation size={16} />
-              Get Directions on Map
+              Get Directions
               <ExternalLink size={14} className="opacity-70" />
             </a>
           </div>

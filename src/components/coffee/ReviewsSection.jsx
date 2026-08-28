@@ -115,7 +115,11 @@ export default function ReviewsSection() {
   }, [maxIndex]);
 
   return (
-    <section id="reviews" ref={ref} className="reveal py-20 sm:py-28 bg-cream">
+    <section
+      id="reviews"
+      ref={ref}
+      className="reveal py-20 sm:py-28 bg-beige/70"
+    >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <p className="text-caramel text-xs font-semibold tracking-[0.3em] uppercase mb-3">

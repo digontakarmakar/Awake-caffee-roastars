@@ -10,7 +10,7 @@ import ContactSection from "@/components/coffee/ContactSection";
 import LocationSection from "@/components/coffee/LocationSection";
 import Footer from "@/components/coffee/Footer";
 import BackToTop from "@/components/coffee/BackToTop";
-
+import DessertBreakfast3DRing from "@/components/coffee/DessertBreakfast3DRing";
 export default function Home() {
   return (
     <>
@@ -24,13 +24,14 @@ export default function Home() {
       <main>
         <Hero />
         <FeatureCards />
+        <DessertBreakfast3DRing />
         <MenuSection />
         <PromoBanner />
         <ReviewsSection />
         <AboutSection />
         <CoffeeProcess />
-        <ContactSection />
         <LocationSection />
+        <ContactSection />
       </main>
       <Footer />
       <BackToTop />
